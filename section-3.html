@@ -6,48 +6,97 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Image Segmentation and Visual Understanding | Multimedia Learning Hub</title>
 <link rel="stylesheet" href="style.css">
+
 <style>
 .diagram {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 20px;
-  background: #f1f5f9;
-  border-radius: 12px;
-  text-align: center;
+  background:#f1f5f9;
+  border-radius:12px;
+  padding:20px;
+  margin:15px 0;
+  text-align:center;
 }
-.diagram-box {
-  background: white;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  padding: 15px;
-  min-width: 130px;
-  flex: 1;
+.flow {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
 }
-.diagram-box strong { color: #173460; }
-.diagram-arrow {
-  font-size: 24px;
-  color: #165fba;
+.flow-box {
+  background:white;
+  border:1px solid #cbd5e1;
+  border-radius:10px;
+  padding:18px;
+  flex:1;
+  min-width:130px;
 }
-.small-note {
-  color: #64748b;
-  font-size: 0.9rem;
+.flow-box strong {color:#173460}
+.arrow {font-size:24px;color:#165fba}
+.visual-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+  margin:18px 0;
+}
+.visual-card {
+  background:#f8fafc;
+  border:1px solid #dbe2ea;
+  border-radius:10px;
+  padding:14px;
+}
+.visual-card h3 {margin-top:0}
+.visual-card svg {
+  width:100%;
+  height:auto;
+  display:block;
+  background:#e2e8f0;
+  border-radius:8px;
+}
+.legend {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  font-size:13px;
+  margin-top:10px;
+}
+.legend span {display:flex;align-items:center;gap:5px}
+.swatch {
+  width:12px;
+  height:12px;
+  display:inline-block;
+  border-radius:3px;
 }
 .resource {
-  border-left: 3px solid #165fba;
-  padding: 10px 15px;
-  margin: 15px 0;
-  background: #f8fafc;
+  border-left:3px solid #165fba;
+  padding:12px 16px;
+  margin:14px 0;
+  background:#f8fafc;
+}
+.resource p {margin:7px 0}
+.formula {
+  background:#f1f5f9;
+  padding:12px;
+  border-radius:8px;
+  text-align:center;
+  font-family:serif;
+  font-size:18px;
+  overflow-wrap:anywhere;
+}
+.note {
+  color:#64748b;
+  font-size:.9rem;
 }
 .tag {
-  display: inline-block;
-  background: #e8effb;
-  color: #173460;
-  padding: 3px 9px;
-  border-radius: 12px;
-  font-size: 0.8rem;
+  display:inline-block;
+  background:#e8effb;
+  color:#173460;
+  padding:3px 9px;
+  border-radius:12px;
+  font-size:.8rem;
+}
+@media(max-width:600px) {
+  .arrow {transform:rotate(90deg)}
+  table {font-size:13px}
 }
 </style>
 </head>
@@ -57,7 +106,6 @@
 <header>
 <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
 <h1>Image Segmentation and Visual Understanding</h1>
-
 <nav>
 <a href="index.html">Home</a>
 <a href="requirements.html">Requirements</a>
@@ -69,6 +117,7 @@
 
 <main>
 
+<!-- 1. INTRODUCTION -->
 <section>
 <h2>1. Introduction to Image Segmentation</h2>
 
@@ -80,24 +129,24 @@ which pixels belong to particular categories or objects.
 </p>
 
 <p>
-For example, in a street image, an AI model can identify road,
+For example, in a street image, an AI model can identify roads,
 cars, pedestrians, buildings, and the sky. This pixel-level
 information helps computers understand the shapes, locations,
 and boundaries of objects in a scene.
 </p>
 
 <p>
-Image segmentation is an important part of visual understanding
-because it provides more detailed information than simply
-recognizing an object or locating it with a bounding box.
+Image segmentation provides more detailed visual information
+than object detection, which usually identifies objects using
+bounding boxes.
 </p>
 </section>
 
+<!-- 2. SEGMENTATION TYPES -->
 <section>
 <h2>2. Types of Image Segmentation</h2>
 
 <h3>2.1 Semantic Segmentation</h3>
-
 <p>
 Semantic segmentation assigns a class label to every pixel.
 Pixels belonging to the same category receive the same label.
@@ -106,21 +155,94 @@ even when several different cars appear in the scene.
 </p>
 
 <h3>2.2 Instance Segmentation</h3>
-
 <p>
 Instance segmentation identifies individual objects separately.
-For example, if three cars appear in an image, the model
-creates three different object masks. It recognizes both
-the category and the individual object.
+If three cars appear in an image, the model generates three
+separate object masks. It identifies both the object category
+and the individual instance.
 </p>
 
-<h3>2.3 Pixel-Level Prediction</h3>
+<h3>2.3 Visual Example</h3>
 
-<p>
-In segmentation, a model processes image features and predicts
-a class or object assignment for each pixel. The predictions
-are combined into a segmentation mask. Different colors can
-represent different classes or object instances.
+<div class="visual-grid">
+
+<div class="visual-card">
+<h3>Semantic Segmentation</h3>
+
+<svg viewBox="0 0 300 180" role="img"
+aria-label="Illustration of semantic segmentation with two cars sharing the same category color">
+
+<rect width="300" height="100" fill="#93c5fd"/>
+<rect y="100" width="300" height="80" fill="#64748b"/>
+<path d="M0 140 H300" stroke="white"
+stroke-width="3" stroke-dasharray="15 12"/>
+
+<rect x="45" y="92" width="85" height="38"
+rx="8" fill="#f59e0b"/>
+<rect x="62" y="78" width="48" height="25"
+rx="8" fill="#f59e0b"/>
+<circle cx="65" cy="132" r="10" fill="#1e293b"/>
+<circle cx="110" cy="132" r="10" fill="#1e293b"/>
+
+<rect x="175" y="92" width="85" height="38"
+rx="8" fill="#f59e0b"/>
+<rect x="192" y="78" width="48" height="25"
+rx="8" fill="#f59e0b"/>
+<circle cx="195" cy="132" r="10" fill="#1e293b"/>
+<circle cx="240" cy="132" r="10" fill="#1e293b"/>
+</svg>
+
+<div class="legend">
+<span><i class="swatch" style="background:#f59e0b"></i>Car class</span>
+<span><i class="swatch" style="background:#93c5fd"></i>Sky</span>
+<span><i class="swatch" style="background:#64748b"></i>Road</span>
+</div>
+<p class="note">
+Both cars share the same semantic class label.
+</p>
+</div>
+
+<div class="visual-card">
+<h3>Instance Segmentation</h3>
+
+<svg viewBox="0 0 300 180" role="img"
+aria-label="Illustration of instance segmentation with two cars represented by different colors">
+
+<rect width="300" height="100" fill="#93c5fd"/>
+<rect y="100" width="300" height="80" fill="#64748b"/>
+<path d="M0 140 H300" stroke="white"
+stroke-width="3" stroke-dasharray="15 12"/>
+
+<rect x="45" y="92" width="85" height="38"
+rx="8" fill="#f97316"/>
+<rect x="62" y="78" width="48" height="25"
+rx="8" fill="#f97316"/>
+<circle cx="65" cy="132" r="10" fill="#1e293b"/>
+<circle cx="110" cy="132" r="10" fill="#1e293b"/>
+
+<rect x="175" y="92" width="85" height="38"
+rx="8" fill="#a78bfa"/>
+<rect x="192" y="78" width="48" height="25"
+rx="8" fill="#a78bfa"/>
+<circle cx="195" cy="132" r="10" fill="#1e293b"/>
+<circle cx="240" cy="132" r="10" fill="#1e293b"/>
+</svg>
+
+<div class="legend">
+<span><i class="swatch" style="background:#f97316"></i>Car 1</span>
+<span><i class="swatch" style="background:#a78bfa"></i>Car 2</span>
+</div>
+<p class="note">
+Each car has its own instance mask.
+</p>
+</div>
+
+</div>
+
+<p class="note">
+Figure 1. Student-created conceptual illustration.
+The colored car regions demonstrate the difference between
+class-level and individual-instance labeling.
 </p>
 
 <table>
@@ -146,16 +268,25 @@ represent different classes or object instances.
 </tr>
 <tr>
 <td>Example</td>
-<td>All cars have the same class label</td>
-<td>Car 1, Car 2, Car 3 have separate masks</td>
+<td>All cars share one class</td>
+<td>Car 1 and Car 2 are separated</td>
 </tr>
 </table>
-
-<p class="small-note">
-Concepts supported by Long et al. (2015) and He et al. (2017).
+<p class="note">
+Sources: Long et al. (2015) and He et al. (2017).
 </p>
+
+<h3>2.4 Pixel-Level Prediction</h3>
+<p>
+A segmentation model extracts visual features from an input
+image and predicts a class or object assignment for each pixel.
+These predictions are combined to form a segmentation mask.
+Different colors can represent different classes or instances.
+</p>
+
 </section>
 
+<!-- 3. WORKFLOW -->
 <section>
 <h2>3. Image Segmentation Workflow</h2>
 
@@ -165,28 +296,26 @@ process using a pretrained AI model.
 </p>
 
 <div class="diagram">
-<div class="diagram-box">
+<div class="flow">
+<div class="flow-box">
 <strong>Input Image</strong>
-<p class="small-note">Original photograph</p>
+<p class="note">Original photograph</p>
 </div>
-
-<div class="diagram-arrow">→</div>
-
-<div class="diagram-box">
+<div class="arrow">→</div>
+<div class="flow-box">
 <strong>AI Model</strong>
-<p class="small-note">Feature extraction and prediction</p>
+<p class="note">Feature extraction and prediction</p>
 </div>
-
-<div class="diagram-arrow">→</div>
-
-<div class="diagram-box">
+<div class="arrow">→</div>
+<div class="flow-box">
 <strong>Segmentation Mask</strong>
-<p class="small-note">Pixel-level labels</p>
+<p class="note">Pixel-level labels</p>
+</div>
 </div>
 </div>
 
-<p class="small-note">
-Figure 1. Student-created conceptual workflow of image segmentation.
+<p class="note">
+Figure 2. Student-created conceptual workflow.
 </p>
 
 <p>
@@ -198,31 +327,35 @@ in the image.
 </p>
 </section>
 
+<!-- 4. PRETRAINED MODELS -->
 <section>
 <h2>4. Pretrained Segmentation Models</h2>
 
 <h3>4.1 DeepLabV3+</h3>
+<span class="tag">Semantic Segmentation</span>
 <p>
-DeepLabV3+ is a semantic segmentation architecture. It uses
-an encoder-decoder structure and atrous convolution to capture
-features at different spatial scales. It is designed to
-identify image regions and improve object boundary details.
+DeepLabV3+ is a semantic segmentation architecture.
+It uses an encoder-decoder structure and atrous separable
+convolution to capture features at different spatial scales.
+The decoder helps improve object boundary details.
 </p>
 
 <h3>4.2 Mask R-CNN</h3>
+<span class="tag">Instance Segmentation</span>
 <p>
-Mask R-CNN is an instance segmentation model. It extends
-Faster R-CNN by adding a branch that predicts a pixel-level
-mask for each detected object. It can identify and separate
-multiple objects belonging to the same category.
+Mask R-CNN extends Faster R-CNN by adding a branch that
+predicts a pixel-level mask for each detected object.
+It can identify and separate multiple objects belonging
+to the same category.
 </p>
 
 <h3>4.3 Segment Anything Model (SAM)</h3>
+<span class="tag">Promptable Segmentation</span>
 <p>
 SAM, developed by Meta AI, is a promptable segmentation model.
 It can generate object masks from prompts such as points
-or bounding boxes. It was designed to support flexible
-segmentation across different images and objects.
+or bounding boxes. This allows users to guide segmentation
+without manually outlining every object.
 </p>
 
 <table>
@@ -233,106 +366,191 @@ segmentation across different images and objects.
 </tr>
 <tr>
 <td>DeepLabV3+</td>
-<td>Semantic segmentation</td>
+<td>Semantic</td>
 <td>Encoder-decoder and atrous convolution</td>
 </tr>
 <tr>
 <td>Mask R-CNN</td>
-<td>Instance segmentation</td>
+<td>Instance</td>
 <td>Separate masks for detected objects</td>
 </tr>
 <tr>
 <td>SAM</td>
-<td>Promptable segmentation</td>
+<td>Promptable</td>
 <td>Segmentation guided by user prompts</td>
 </tr>
 </table>
 
-<p class="small-note">
+<p class="note">
 Sources: Chen et al. (2018), He et al. (2017), and Kirillov et al. (2023).
 </p>
 </section>
 
+<!-- 5. EVALUATION -->
 <section>
-<h2>5. Real-World Applications</h2>
+<h2>5. How Is Segmentation Evaluated?</h2>
 
-<h3>5.1 Medical Image Analysis</h3>
 <p>
-Image segmentation is used in medical imaging to identify
-anatomical structures, organs, and possible abnormal regions.
-For example, U-Net was introduced for biomedical image
-segmentation and can be used to separate structures in
-medical images. This can support image analysis and
-medical research.
+A segmentation model can be evaluated by comparing its
+predicted mask with a ground-truth mask, which is the
+reference annotation prepared by humans.
+Two common evaluation metrics are IoU and Dice coefficient.
 </p>
 
-<h3>5.2 Autonomous Driving</h3>
+<h3>5.1 Intersection over Union (IoU)</h3>
 <p>
-Self-driving vehicle systems use scene understanding to
-identify roads, vehicles, pedestrians, and other objects.
-Semantic segmentation provides pixel-level information
-about the driving environment, helping computer vision
-systems understand the scene.
+IoU measures the overlap between the predicted region
+and the ground-truth region divided by their union.
+</p>
+<div class="formula">
+IoU = Area of Intersection / Area of Union
+</div>
+
+<h3>5.2 Dice Coefficient</h3>
+<p>
+The Dice coefficient also measures the overlap between
+two masks. It gives twice the intersection area relative
+to the total area of both masks.
+</p>
+<div class="formula">
+Dice = 2 × Intersection / (Predicted Area + Ground-Truth Area)
+</div>
+
+<p>
+Both scores range from 0 to 1. A score closer to 1 indicates
+greater overlap between the predicted mask and the reference
+mask. These metrics do not fully describe every boundary
+error, so additional evaluation measures may also be needed.
+</p>
+
+<p class="note">
+Reference: Müller et al. (2022), Towards a guideline for
+evaluation metrics in medical image segmentation.
 </p>
 </section>
 
+<!-- 6. APPLICATIONS -->
 <section>
-<h2>6. Annotated Learning Resources</h2>
+<h2>6. Real-World Applications</h2>
+
+<h3>6.1 Medical Image Analysis</h3>
+<p>
+Image segmentation helps identify anatomical structures,
+organs, and regions of interest in medical images.
+For example, U-Net was developed for biomedical image
+segmentation and uses a contracting path to capture context
+and an expanding path for precise localization.
+It provides a useful foundation for medical image analysis.
+</p>
 
 <p>
-The following academic papers and technical resources
-provide further explanations of image segmentation.
+Research source:
+<a href="https://doi.org/10.1007/978-3-319-24574-4_28"
+target="_blank" rel="noopener">
+Ronneberger et al. (2015), U-Net
+</a>.
+</p>
+
+<h3>6.2 Autonomous Driving</h3>
+<p>
+Autonomous driving systems need to understand their
+surroundings. Semantic segmentation can label roads,
+sidewalks, vehicles, pedestrians, buildings, and other
+street-scene regions at pixel level.
+The Cityscapes dataset provides urban street images
+with pixel-level and instance-level annotations for
+research in visual scene understanding.
+</p>
+
+<p>
+Research source:
+<a href="https://openaccess.thecvf.com/content_cvpr_2016/html/Cordts_The_Cityscapes_Dataset_CVPR_2016_paper.html"
+target="_blank" rel="noopener">
+Cordts et al. (2016), The Cityscapes Dataset
+</a>.
+</p>
+</section>
+
+<!-- 7. LIMITATIONS -->
+<section>
+<h2>7. Limitations of Image Segmentation</h2>
+
+<ul>
+<li><strong>Lighting:</strong> Poor lighting can make object boundaries difficult to recognize.</li>
+<li><strong>Occlusion:</strong> Objects that overlap or are partly hidden can be difficult to separate.</li>
+<li><strong>Image quality:</strong> Noise and low resolution may reduce segmentation accuracy.</li>
+<li><strong>Training data:</strong> Models may perform poorly on images that differ from their training data.</li>
+<li><strong>Computational cost:</strong> High-resolution images and complex models can require significant processing resources.</li>
+</ul>
+</section>
+
+<!-- 8. RESOURCES -->
+<section>
+<h2>8. Annotated Learning Resources</h2>
+
+<p>
+These academic papers provide the theoretical foundations
+and technical details of image segmentation.
 </p>
 
 <div class="resource">
 <strong>1. Fully Convolutional Networks for Semantic Segmentation</strong>
 <p>Authors: Jonathan Long, Evan Shelhamer, and Trevor Darrell.</p>
-<p>Type: Academic conference paper, CVPR 2015.</p>
-<p>DOI: <a href="https://doi.org/10.1109/CVPR.2015.7298965" target="_blank">10.1109/CVPR.2015.7298965</a></p>
-<p>Supports: Pixel-level semantic segmentation and fully convolutional networks.</p>
+<p>Type: CVPR conference paper, 2015.</p>
+<p>DOI: <a href="https://doi.org/10.1109/CVPR.2015.7298965" target="_blank" rel="noopener">10.1109/CVPR.2015.7298965</a></p>
+<p>Supports: Semantic segmentation and pixel-level prediction.</p>
 <p>Why read it: Introduces an important foundation for modern semantic segmentation models.</p>
 </div>
 
 <div class="resource">
 <strong>2. Mask R-CNN</strong>
 <p>Authors: Kaiming He, Georgia Gkioxari, Piotr Dollár, and Ross Girshick.</p>
-<p>Type: Academic conference paper, ICCV 2017.</p>
-<p>URL: <a href="https://arxiv.org/abs/1703.06870" target="_blank">Read the paper</a></p>
+<p>Type: ICCV conference paper, 2017.</p>
+<p>URL: <a href="https://arxiv.org/abs/1703.06870" target="_blank" rel="noopener">Original paper</a></p>
 <p>Supports: Instance segmentation and object masks.</p>
-<p>Why read it: Explains how a model detects individual objects and predicts a separate mask for each one.</p>
+<p>Why read it: Explains how a model predicts a separate mask for each detected object.</p>
 </div>
 
 <div class="resource">
 <strong>3. Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation</strong>
 <p>Authors: Liang-Chieh Chen et al.</p>
-<p>Type: Academic paper, ECCV 2018.</p>
-<p>URL: <a href="https://arxiv.org/abs/1802.02611" target="_blank">Read the paper</a></p>
-<p>Supports: DeepLabV3+ and semantic segmentation architecture.</p>
-<p>Why read it: Helps learners understand multiscale feature extraction and encoder-decoder segmentation.</p>
+<p>Type: ECCV conference paper, 2018.</p>
+<p>URL: <a href="https://arxiv.org/abs/1802.02611" target="_blank" rel="noopener">Original paper</a></p>
+<p>Supports: DeepLabV3+ and semantic segmentation.</p>
+<p>Why read it: Explains multiscale feature extraction and encoder-decoder architecture.</p>
 </div>
 
 <div class="resource">
 <strong>4. Segment Anything</strong>
 <p>Authors: Alexander Kirillov et al.</p>
-<p>Type: Academic paper, ICCV 2023.</p>
-<p>URL: <a href="https://arxiv.org/abs/2304.02643" target="_blank">Read the paper</a></p>
+<p>Type: ICCV conference paper, 2023.</p>
+<p>URL: <a href="https://arxiv.org/abs/2304.02643" target="_blank" rel="noopener">Original paper</a></p>
 <p>Supports: Promptable segmentation and pretrained models.</p>
-<p>Why read it: Introduces SAM and explains how prompts can guide image mask generation.</p>
+<p>Why read it: Introduces SAM and explains how prompts guide mask generation.</p>
 </div>
 
 <div class="resource">
 <strong>5. U-Net: Convolutional Networks for Biomedical Image Segmentation</strong>
 <p>Authors: Olaf Ronneberger, Philipp Fischer, and Thomas Brox.</p>
-<p>Type: Academic conference paper, MICCAI 2015.</p>
-<p>DOI: <a href="https://doi.org/10.1007/978-3-319-24574-4_28" target="_blank">10.1007/978-3-319-24574-4_28</a></p>
+<p>Type: MICCAI conference paper, 2015.</p>
+<p>DOI: <a href="https://doi.org/10.1007/978-3-319-24574-4_28" target="_blank" rel="noopener">10.1007/978-3-319-24574-4_28</a></p>
 <p>Supports: Biomedical image segmentation and encoder-decoder architecture.</p>
 <p>Why read it: Provides an important example of segmentation applied to medical images.</p>
 </div>
 
+<div class="resource">
+<strong>6. The Cityscapes Dataset for Semantic Urban Scene Understanding</strong>
+<p>Authors: Marius Cordts et al.</p>
+<p>Type: CVPR conference paper, 2016.</p>
+<p>DOI: <a href="https://doi.org/10.1109/CVPR.2016.350" target="_blank" rel="noopener">10.1109/CVPR.2016.350</a></p>
+<p>Supports: Pixel-level and instance-level labeling in street scenes.</p>
+<p>Why read it: Demonstrates how segmentation datasets support autonomous driving research.</p>
+</div>
 </section>
 
+<!-- 9. CONNECTIONS -->
 <section>
-<h2>7. Connections to Other Sections</h2>
+<h2>9. Connections to Other Sections</h2>
 
 <p>
 <strong>Connection to Section 2:</strong>
@@ -345,51 +563,54 @@ identifying the exact pixels belonging to an object.
 <p>
 <strong>Connection to Section 6:</strong>
 <a href="section-6.html">Applications, Evaluation, and Limitations</a>
-discusses how AI systems are evaluated and applied.
-Segmentation models can be evaluated using metrics such as
-Intersection over Union (IoU) and Dice coefficient.
-These measures compare predicted masks with reference masks.
+discusses the wider applications and evaluation of AI systems.
+Segmentation uses metrics such as IoU and Dice coefficient
+to compare predicted masks with reference masks.
 </p>
 </section>
 
+<!-- 10. REFLECTION -->
 <section>
-<h2>8. Learning Reflection</h2>
+<h2>10. Learning Reflection</h2>
 
 <p>
-Through this topic, I learned that image segmentation is
-different from image classification and object detection.
-Classification identifies the category of an image, while
-detection locates objects using bounding boxes. Segmentation
-provides more detailed information by identifying pixels
-belonging to different objects or regions. I also learned
-the differences between semantic and instance segmentation
-and explored models such as DeepLabV3+, Mask R-CNN, and SAM.
-One limitation is that segmentation models may produce
-inaccurate boundaries when images contain noise, poor lighting,
-or overlapping objects. I verified that Mask R-CNN adds
-a mask prediction branch to Faster R-CNN by studying its
-original research paper.
+Through this topic, I learned that image segmentation provides
+more detailed information than image classification and object
+detection. Semantic segmentation assigns a class to each pixel,
+while instance segmentation separates individual objects.
+I also learned how DeepLabV3+, Mask R-CNN, and SAM approach
+segmentation in different ways. One important limitation is
+that poor lighting, overlapping objects, and low image quality
+can affect the predicted masks. I also learned that IoU and
+Dice coefficient measure the overlap between predicted and
+reference masks. By reading the original U-Net paper, I
+verified that encoder-decoder networks can be used for
+biomedical image segmentation.
 </p>
 </section>
 
+<!-- 11. AI DISCLOSURE -->
 <section>
-<h2>9. AI and Source Use</h2>
+<h2>11. AI and Source Use</h2>
 
 <p>
-ChatGPT was used to help organize the webpage structure,
-clarify image segmentation concepts, and improve English
-explanations. Academic papers were included as technical
-references. The original publications should be consulted
-to verify the technical descriptions and claims.
+ChatGPT was used to help organize the webpage, clarify
+technical concepts, and improve English explanations.
+Academic papers and technical publications were used
+as references. Technical descriptions should be checked
+against the original publications.
 </p>
 </section>
 
+<!-- 12. AUTHOR -->
 <section>
-<h2>10. Author Information</h2>
+<h2>12. Author Information</h2>
+
 <p><strong>Section:</strong> 3 – Image Segmentation and Visual Understanding</p>
-<p><strong>Student Name:</strong> Mackery</p>
-<p><strong>Student ID:</strong> 1123741</p>
+<p><strong>Student Name:</strong> [Enter your full name]</p>
+<p><strong>Student ID:</strong> [Enter your student ID]</p>
 <p><strong>Course:</strong> Introduction to Multimedia Communications</p>
+
 </section>
 
 </main>
